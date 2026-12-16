@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-JvDaKRC4Aj7ulRlL2CCLdDFQm+yI5kvI0vmejjLPiTQ='; base-uri 'none'; form-action 'none'">
+<title>리사 연결</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;font:17px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#fff;color:#111;word-break:keep-all}
+@media (prefers-color-scheme:dark){body{background:#04140d;color:#e6f1eb}}
+p{max-width:30em;margin:0 0 8px}
+.en{opacity:.7;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<p id="ko">집으로 돌아가는 중이에요. 열리지 않으면 폰이 집 Wi‑Fi 에 있는지 봐요.</p>
+<p id="en" class="en">Going back to Lisa at home. If nothing opens, check that the phone is on your home Wi‑Fi.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var home = (q.get("state") || "").split("~")[1] || "";
+  var lan = /^(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}:\d{2,5}$/;
+  if (lan.test(home)) {
+    location.replace("http://" + home + "/link/calendar/back" + location.search);
+  } else {
+    document.getElementById("ko").textContent = "리사의 캘린더 연결 중에 잠깐 지나가는 페이지예요. TV 에서 다시 시작해요.";
+    document.getElementById("en").textContent = "This page only passes Lisa's calendar sign-in back home. Start again on the TV.";
+  }
+})();
+</script>
+</body>
+</html>
